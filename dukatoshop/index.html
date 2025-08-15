@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DukatoShop | Торговая площадка игровых ресурсов</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/auth-modal.css">
+</head>
+<body>
+    <div class="wrapper">
+        <header class="header">
+            <div class="header__container">
+                <div class="header__logo">DukatoShop</div>
+            </div>
+        </header>
+
+        <main class="main">
+            <section class="hero">
+                <div class="hero__content">
+                    <h1 class="hero__title animate__animated animate__fadeIn">Торговая площадка игровых ценностей</h1>
+                    <p class="hero__subtitle animate__animated animate__fadeIn animate__delay-1s">Безопасные сделки: покупай/продавай аккаунты, вирты, услуги и многое другое</p>
+                    <div class="hero__cta animate__animated animate__fadeIn animate__delay-2s">
+                        <button id="startShoppingBtn" class="btn btn--primary">Начать прямо сейчас</button>
+                    </div>
+                </div>
+            </section>
+
+            <section class="features">
+                <div class="features__container">
+                    <h2 class="features__title animate__animated">Почему выбирают нас</h2>
+                    <div class="features__grid">
+                        <div class="feature-card animate__animated">
+                            <i class="fas fa-shield-alt feature-icon"></i>
+                            <h3>Надёжность</h3>
+                            <p>Гарантия безопасных сделок</p>
+                        </div>
+                        <div class="feature-card animate__animated">
+                            <i class="fas fa-bolt feature-icon"></i>
+                            <h3>Быстрые сделки</h3>
+                            <p>Выводы средств до двух суток</p>
+                        </div>
+                        <div class="feature-card animate__animated">
+                            <i class="fas fa-headset feature-icon"></i>
+                            <h3>Поддержка 24/7</h3>
+                            <p>Круглосуточная помощь по любым вопросам в онлайн-чате</p>
+                        </div>
+                        <div class="feature-card animate__animated">
+                            <i class="fas fa-percentage feature-icon"></i>
+                            <h3>Низкие комиссии</h3>
+                            <p>Комиссия всего 10% - ниже чем у конкурентов</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <div class="footer__container">
+                <div class="footer__copyright">© 2025 DukatoShop</div>
+                <div class="footer__contacts">
+                    <a href="mailto:support@DukatoShop.com">support@DukatoShop.com</a>
+                </div>
+            </div>
+        </footer>
+
+        <!-- Модальное окно авторизации -->
+        <div id="authModal" class="auth-modal">
+            <div class="auth-modal__content">
+                <span class="auth-modal__close">&times;</span>
+                
+                <!-- Форма входа -->
+                <div id="loginForm" class="auth-form active">
+                    <h2 class="auth-form__title">Вход в аккаунт</h2>
+                    <div class="auth-form__group">
+                        <label for="loginUsername">Логин</label>
+                        <input type="text" id="loginUsername" placeholder="Введите ваш логин" required>
+                    </div>
+                    <div class="auth-form__group">
+                        <label for="loginPassword">Пароль</label>
+                        <input type="password" id="loginPassword" placeholder="Введите ваш пароль" required>
+                    </div>
+                    <button id="loginBtn" class="btn btn--primary auth-form__btn">Войти</button>
+                    <p class="auth-form__switch">Нет аккаунта? <a href="#" id="showRegister">Зарегистрироваться</a></p>
+                    <div id="loginError" class="auth-form__error"></div>
+                </div>
+                
+                <!-- Форма регистрации -->
+                <div id="registerForm" class="auth-form">
+                    <h2 class="auth-form__title">Регистрация</h2>
+                    <div class="auth-form__group">
+                        <label for="regUsername">Логин</label>
+                        <input type="text" id="regUsername" placeholder="Придумайте логин" required>
+                    </div>
+                    <div class="auth-form__group">
+                        <label for="regEmail">Email</label>
+                        <input type="email" id="regEmail" placeholder="Введите ваш email" required>
+                    </div>
+                    <div class="auth-form__group">
+                        <label for="regPassword">Пароль</label>
+                        <input type="password" id="regPassword" placeholder="Придумайте пароль" required>
+                    </div>
+                    <div class="auth-form__group">
+                        <label for="regConfirmPassword">Подтвердите пароль</label>
+                        <input type="password" id="regConfirmPassword" placeholder="Повторите пароль" required>
+                    </div>
+                    <button id="registerBtn" class="btn btn--primary auth-form__btn">Зарегистрироваться</button>
+                    <p class="auth-form__switch">Уже есть аккаунт? <a href="#" id="showLogin">Войти</a></p>
+                    <div id="registerError" class="auth-form__error"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Уведомление -->
+        <div id="notification" class="notification"></div>
+    </div>
+
+    <script src="scripts/db.js"></script>
+    <script src="scripts/auth.js"></script>
+    <script src="scripts/main.js"></script>
+</body>
+</html>
